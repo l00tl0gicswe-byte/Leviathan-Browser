@@ -1,0 +1,37 @@
+name: Build Leviathan for macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --omit=dev --package-lock=false
+
+      - name: Build Apple Silicon
+        run: npx --yes @electron/packager . "Leviathan Browser" --platform=darwin --arch=arm64 --out=dist
+
+      - name: Build Intel
+        run: npx --yes @electron/packager . "Leviathan Browser" --platform=darwin --arch=x64 --out=dist
+
+      - name: Create ZIP files
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent "dist/Leviathan Browser-darwin-arm64" "Leviathan-macOS-Apple-Silicon.zip"
+          ditto -c -k --sequesterRsrc --keepParent "dist/Leviathan Browser-darwin-x64" "Leviathan-macOS-Intel.zip"
+
+      - name: Upload builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: Leviathan-macOS
+          path: "*.zip"
