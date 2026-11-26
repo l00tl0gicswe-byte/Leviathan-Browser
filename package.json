@@ -1,0 +1,17 @@
+
+{
+    "name": "leviathan-browser",
+    "productName": "Leviathan Browser",
+    "version": "1.0.0",
+    "description": "A lightweight browser without AI or bloat",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron ."
+    },
+    "devDependencies": {
+        "electron": "^44.2.0"
+    },
+    "dependencies": {
+        "electron-store": "^12.0.0"
+    }
+}
